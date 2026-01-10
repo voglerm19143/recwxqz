@@ -171,7 +171,7 @@ class WindowTest extends JupiterTestBase {
     // though others aren't defined in org.openqa.selenium.Platform).
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
     enlargeBy(WebDriver.Window::maximize);
   }
 
@@ -186,7 +186,7 @@ class WindowTest extends JupiterTestBase {
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
     driver.get(pages.framesetPage);
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
 
     driver.switchTo().frame("fourth");
     enlargeBy(WebDriver.Window::maximize);
@@ -203,7 +203,7 @@ class WindowTest extends JupiterTestBase {
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
     driver.get(pages.iframePage);
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
 
     driver.switchTo().frame("iframe1-name");
     enlargeBy(WebDriver.Window::maximize);
@@ -216,7 +216,7 @@ class WindowTest extends JupiterTestBase {
     // though others aren't defined in org.openqa.selenium.Platform).
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
     driver.manage().window().minimize();
 
     assertThat(((JavascriptExecutor) driver).executeScript("return document.hidden;"))
@@ -231,11 +231,12 @@ class WindowTest extends JupiterTestBase {
     // though others aren't defined in org.openqa.selenium.Platform).
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
+    Dimension baselineSize = baselineWindowSize();
     try {
-      changeSizeTo(new Dimension(640, 400));
+      changeSizeTo(baselineSize);
       enlargeBy(WebDriver.Window::fullscreen);
     } finally {
-      driver.manage().window().setSize(new Dimension(640, 400));
+      driver.manage().window().setSize(baselineSize);
     }
   }
 
@@ -249,7 +250,7 @@ class WindowTest extends JupiterTestBase {
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
     driver.get(pages.framesetPage);
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
 
     driver.switchTo().frame("fourth");
     enlargeBy(WebDriver.Window::fullscreen);
@@ -265,7 +266,7 @@ class WindowTest extends JupiterTestBase {
     assumeFalse(TestUtilities.getEffectivePlatform(driver).is(ANDROID));
 
     driver.get(pages.iframePage);
-    changeSizeTo(new Dimension(640, 400));
+    changeSizeTo(baselineWindowSize());
 
     driver.switchTo().frame("iframe1-name");
     enlargeBy(WebDriver.Window::fullscreen);
@@ -283,6 +284,10 @@ class WindowTest extends JupiterTestBase {
     window.setSize(targetSize);
 
     wait.until(windowSizeEqual(targetSize));
+  }
+
+  private Dimension baselineWindowSize() {
+    return new Dimension(1000, 700);
   }
 
   private void enlargeBy(Consumer<WebDriver.Window> operation) {
