@@ -38,10 +38,13 @@ import org.openqa.selenium.support.pagefactory.ByAll;
  * &#64;FindAll({&#64;FindBy(how = How.ID, using = "foo"),
  *           &#64;FindBy(className = "bar")})
  * </pre>
+ *
+ * @deprecated Use {@link org.openqa.selenium.support.pagefactory.FindAll} instead.
  */
+@Deprecated(forRemoval = false)
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.TYPE})
-@PageFactoryFinder(FindAll.FindByBuilder.class)
+@org.openqa.selenium.support.pagefactory.PageFactoryFinder(FindAll.FindByBuilder.class)
 public @interface FindAll {
   FindBy[] value();
 
