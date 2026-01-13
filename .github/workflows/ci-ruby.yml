@@ -91,13 +91,12 @@ jobs:
       matrix:
         browser:
           - chrome
-          - edge
           - firefox
         os:
           - windows
           - macos
-        exclude:
-          - browser: edge
+        include:
+          - browser: safari
             os: macos
     with:
       name: Local Tests (${{ matrix.browser }}, ${{ matrix.os }})
